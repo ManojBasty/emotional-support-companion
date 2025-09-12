@@ -45,10 +45,19 @@ def listen_and_process():
     Listens, transcribes text, and analyzes voice emotion.
     """
     with sr.Microphone() as source:
-        print("\nListening... Please say something with emotion.")
-        recognizer.adjust_for_ambient_noise(source)
-        audio = recognizer.listen(source)
+        print("\nListening...")
+        recognizer.adjust_for_ambient_noise(source, duration=1)
+        recognizer.pause_threshold = 1.5
+        
+        try:
+            # We've added a 5-second timeout to the listener.
+            audio = recognizer.listen(source, timeout=5)
+        except sr.WaitTimeoutError:
+            # This code runs if no speech is detected within 5 seconds.
+            print("DEBUG: Listening timed out while waiting for phrase to start.")
+            return None, None, None # Return nothing to the main loop.
 
+    # (The rest of the function stays exactly the same)
     # Get the raw audio data and sample rate
     raw_audio_data = audio.get_raw_data()
     sample_rate = audio.sample_rate
