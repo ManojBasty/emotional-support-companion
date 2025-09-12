@@ -1,6 +1,6 @@
 import os
 import google.generativeai as genai
-os.environ['GOOGLE_API_KEY'] = "AIzaSyDCWS7Aj867HqFatr5cC5IiAfmsislXS-0"
+
 # --- SECURITY BEST PRACTICE ---
 # It's better to set your API key as an environment variable
 # than to paste it directly in the code.
